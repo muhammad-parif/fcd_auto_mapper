@@ -1,0 +1,22 @@
+[general]
+name=Forest Canopy Density Auto Mapper
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.9.9
+supportsQt6=True
+description=Automated Forest Canopy Density (FCD) mapping using Google Earth Engine, Microsoft Planetary Computer (no login), or Local Offline Rasters with topographic correction.
+version=0.0.1
+author=Muhammad Parif
+email=payip28muhammad@apps.ipb.ac.id
+
+about=Estimates Forest Canopy Density (0-100%) using AVI, BSI, SI/ASI, and Thermal Index (TI) via Principal Component Analysis (PCA). Supports three processing engines: Google Earth Engine, Microsoft Planetary Computer (no account required), and Local Offline Rasters, plus interactive AOI selection from layers, map canvas extent, or on-canvas polygon drawing.
+
+tracker=https://github.com/muhammad-parif/FCD-Auto-Mapper/issues
+repository=https://github.com/muhammad-parif/FCD-Auto-Mapper
+homepage=https://github.com/muhammad-parif/FCD-Auto-Mapper
+hasProcessingProvider=no
+tags=forest,canopy density,fcd,remote sensing,landsat,google earth engine,planetary computer,ecology,forestry
+category=Raster
+icon=icon.png
+experimental=False
+deprecated=False
+plugin_dependencies=

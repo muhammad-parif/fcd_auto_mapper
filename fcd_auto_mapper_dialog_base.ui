@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FCDAutoMapperDialogBase</class>
+ <widget class="QDialog" name="FCDAutoMapperDialogBase">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>780</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Forest Canopy Density Auto Mapper</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_main">
+   <!-- BARIS HEADER & PEMILIH BAHASA -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_lang">
+     <item>
+      <widget class="QLabel" name="label_header_sub">
+       <property name="styleSheet">
+        <string notr="true">font-weight: bold; color: #1b4332; font-size: 13px;</string>
+       </property>
+       <property name="text">
+        <string>Forest Canopy Density Auto Mapper</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_lang">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_lang">
+       <property name="styleSheet">
+        <string notr="true">font-weight: bold;</string>
+       </property>
+       <property name="text">
+        <string>Language / Bahasa:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="comboBox_language">
+       <property name="minimumSize">
+        <size>
+         <width>155</width>
+         <height>26</height>
+        </size>
+       </property>
+       <item>
+        <property name="text">
+         <string>English</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Bahasa Indonesia</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+
+     <!-- TAB 1: CONCEPT & VISUALIZATION -->
+     <widget class="QWidget" name="tab_concept">
+      <attribute name="title">
+       <string>1. Concept and Index Curves</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_tab1">
+       <item>
+        <widget class="QLabel" name="label_diagram">
+         <property name="minimumSize">
+          <size>
+           <width>700</width>
+           <height>290</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>305</height>
+          </size>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTextBrowser" name="textBrowser_info">
+         <property name="openExternalLinks">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_next">
+         <item>
+          <spacer name="horizontalSpacer_next">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_to_process">
+           <property name="minimumSize">
+            <size>
+             <width>225</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">font-weight: bold; background-color: #2d6a4f; color: white; border-radius: 5px; padding: 6px 14px;</string>
+           </property>
+           <property name="text">
+            <string>Proceed to Data Processing →</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- TAB 2: PARAMETERS & EXECUTION -->
+     <widget class="QWidget" name="tab_process">
+      <attribute name="title">
+       <string>2. Parameters and Auto Processing</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_tab2_outer">
+       <item>
+        <widget class="QScrollArea" name="scrollArea">
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents">
+          <layout class="QVBoxLayout" name="verticalLayout_scroll">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>2</number>
+           </property>
+           <property name="rightMargin">
+            <number>6</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+
+           <!-- 1. ENGINE / DATA SOURCE -->
+           <item>
+            <widget class="QGroupBox" name="groupBox_engine">
+             <property name="title">
+              <string>Processing Engine and Data Source</string>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_engine">
+              <item>
+               <layout class="QHBoxLayout" name="horizontalLayout_engines">
+                <item>
+                 <widget class="QRadioButton" name="radioButton_engine_mpc">
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
+                  <property name="text">
+                   <string>Planetary Computer Cloud (No Login)</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QRadioButton" name="radioButton_engine_gee">
+                  <property name="text">
+                   <string>Google Earth Engine (Cloud Account)</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QRadioButton" name="radioButton_engine_local">
+                  <property name="text">
+                   <string>Local Raster (Offline / No Internet)</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QWidget" name="widget_gee_box">
+                <layout class="QHBoxLayout" name="horizontalLayout_gee_box">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>2</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>2</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="label_project">
+                   <property name="text">
+                    <string>GEE Cloud Project ID:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="lineEdit_project">
+                   <property name="placeholderText">
+                    <string>e.g., ee-username-project (saved automatically)</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QPushButton" name="pushButton_get_project">
+                   <property name="maximumSize">
+                    <size>
+                     <width>125</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="text">
+                    <string>Get Project ID</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_engine_note">
+                <property name="styleSheet">
+                 <string notr="true">color: #2d6a4f; font-style: italic;</string>
+                </property>
+                <property name="text">
+                 <string>Free cloud Landsat 8/9 C2 L2 via Microsoft Planetary Computer — no account or Project ID needed.</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+
+           <!-- 2. AOI SELECTION (LAYER / CANVAS EXTENT / DRAW ON CANVAS) -->
+           <item>
+            <widget class="QGroupBox" name="groupBox_aoi">
+             <property name="title">
+              <string>Area of Interest (AOI)</string>
+             </property>
+             <layout class="QGridLayout" name="gridLayout_aoi">
+              <item row="0" column="0">
+               <widget class="QRadioButton" name="radioButton_aoi_layer">
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+                <property name="text">
+                 <string>Polygon Layer:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <layout class="QHBoxLayout" name="horizontalLayout_aoi">
+                <item>
+                 <widget class="QComboBox" name="comboBox_aoi"/>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="pushButton_refresh_aoi">
+                  <property name="maximumSize">
+                   <size>
+                    <width>95</width>
+                    <height>16777215</height>
+                    </size>
+                  </property>
+                  <property name="text">
+                   <string>Refresh</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="1" column="0">
+               <widget class="QRadioButton" name="radioButton_aoi_canvas">
+                <property name="text">
+                 <string>Map Canvas Extent</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <layout class="QHBoxLayout" name="horizontalLayout_aoi_draw">
+                <item>
+                 <widget class="QRadioButton" name="radioButton_aoi_draw">
+                  <property name="text">
+                   <string>Draw Polygon on Canvas</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="pushButton_draw_aoi">
+                  <property name="maximumSize">
+                   <size>
+                    <width>155</width>
+                    <height>16777215</height>
+                    </size>
+                  </property>
+                  <property name="text">
+                   <string>Draw on Canvas...</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_aoi_status">
+                  <property name="styleSheet">
+                   <string notr="true">color: #495057; font-style: italic;</string>
+                  </property>
+                  <property name="text">
+                   <string/>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+
+           <!-- 3A. CLOUD IMAGERY PARAMETERS (GEE & MPC) -->
+           <item>
+            <widget class="QGroupBox" name="groupBox_imagery">
+             <property name="title">
+              <string>Landsat 8/9 Cloud Imagery Filter</string>
+             </property>
+             <layout class="QHBoxLayout" name="horizontalLayout_dates">
+              <item>
+               <widget class="QLabel" name="label_dates">
+                <property name="text">
+                 <string>Date Range:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QDateEdit" name="dateEdit_start">
+                <property name="displayFormat">
+                 <string>yyyy-MM-dd</string>
+                </property>
+                <property name="calendarPopup">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_sd">
+                <property name="maximumSize">
+                 <size>
+                  <width>30</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+                <property name="text">
+                 <string>to</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QDateEdit" name="dateEdit_end">
+                <property name="displayFormat">
+                 <string>yyyy-MM-dd</string>
+                </property>
+                <property name="calendarPopup">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_cloud">
+                <property name="text">
+                 <string>   Max Cloud:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QSpinBox" name="spinBox_cloud">
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>100</number>
+                </property>
+                <property name="value">
+                 <number>30</number>
+                </property>
+                <property name="suffix">
+                 <string> %</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+
+           <!-- 3B. LOCAL OFFLINE BANDS (ONLY FOR LOCAL MODE) -->
+           <item>
+            <widget class="QGroupBox" name="groupBox_local_bands">
+             <property name="title">
+              <string>Local Landsat 8/9 Raster Bands (Offline Mode)</string>
+             </property>
+             <layout class="QGridLayout" name="gridLayout_local_bands">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_b2">
+                <property name="text">
+                 <string>Blue (Band 2):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QComboBox" name="comboBox_b2"/>
+              </item>
+              <item row="0" column="2">
+               <widget class="QPushButton" name="pushButton_b2">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_b3">
+                <property name="text">
+                 <string>Green (Band 3):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QComboBox" name="comboBox_b3"/>
+              </item>
+              <item row="1" column="2">
+               <widget class="QPushButton" name="pushButton_b3">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+
+              <item row="2" column="0">
+               <widget class="QLabel" name="label_b4">
+                <property name="text">
+                 <string>Red (Band 4):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QComboBox" name="comboBox_b4"/>
+              </item>
+              <item row="2" column="2">
+               <widget class="QPushButton" name="pushButton_b4">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+
+              <item row="3" column="0">
+               <widget class="QLabel" name="label_b5">
+                <property name="text">
+                 <string>NIR (Band 5):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <widget class="QComboBox" name="comboBox_b5"/>
+              </item>
+              <item row="3" column="2">
+               <widget class="QPushButton" name="pushButton_b5">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+
+              <item row="4" column="0">
+               <widget class="QLabel" name="label_b6">
+                <property name="text">
+                 <string>SWIR1 (Band 6):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="4" column="1">
+               <widget class="QComboBox" name="comboBox_b6"/>
+              </item>
+              <item row="4" column="2">
+               <widget class="QPushButton" name="pushButton_b6">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+
+              <item row="5" column="0">
+               <widget class="QLabel" name="label_local_ti">
+                <property name="text">
+                 <string>Thermal / LST (Optional):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="5" column="1">
+               <widget class="QComboBox" name="comboBox_local_ti"/>
+              </item>
+              <item row="5" column="2">
+               <widget class="QPushButton" name="pushButton_local_ti">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+
+              <item row="6" column="0">
+               <widget class="QLabel" name="label_local_qa">
+                <property name="text">
+                 <string>QA_PIXEL Mask (Optional):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="6" column="1">
+               <widget class="QComboBox" name="comboBox_local_qa"/>
+              </item>
+              <item row="6" column="2">
+               <widget class="QPushButton" name="pushButton_local_qa">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+
+              <item row="7" column="0">
+               <widget class="QLabel" name="label_local_dem">
+                <property name="text">
+                 <string>DEM Elevation (Optional):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="7" column="1">
+               <widget class="QComboBox" name="comboBox_local_dem"/>
+              </item>
+              <item row="7" column="2">
+               <widget class="QPushButton" name="pushButton_local_dem">
+                <property name="maximumSize">
+                 <size>
+                  <width>40</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>...</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+
+           <!-- 4. TEMPERATURE INDEX (TI) & ASI THRESHOLD -->
+           <item>
+            <widget class="QGroupBox" name="groupBox_ti">
+             <property name="title">
+              <string>Temperature Index (TI / LST in °C) for Advanced Shadow Index (ASI)</string>
+             </property>
+             <layout class="QGridLayout" name="gridLayout_ti">
+              <item row="0" column="0" colspan="2">
+               <widget class="QRadioButton" name="radioButton_ti_auto">
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+                <property name="text">
+                 <string>Automatic from Landsat Thermal Band (ST_B10 / lwir11, converted to °C)</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QRadioButton" name="radioButton_ti_asset">
+                <property name="text">
+                 <string>GEE Image Asset ID (LST):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QLineEdit" name="lineEdit_ti_asset">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="placeholderText">
+                 <string>e.g., projects/username/assets/lst_raster</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0">
+               <widget class="QRadioButton" name="radioButton_ti_local">
+                <property name="text">
+                 <string>Local QGIS Raster Layer:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="1">
+               <widget class="QComboBox" name="comboBox_ti_layer">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="0">
+               <widget class="QLabel" name="label_temp_thresh">
+                <property name="text">
+                 <string>ASI Temperature Threshold:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="3" column="1">
+               <layout class="QHBoxLayout" name="horizontalLayout_thresh">
+                <item>
+                 <widget class="QSpinBox" name="spinBox_temp_thresh">
+                  <property name="minimum">
+                   <number>15</number>
+                  </property>
+                  <property name="maximum">
+                   <number>60</number>
+                  </property>
+                  <property name="value">
+                   <number>35</number>
+                  </property>
+                  <property name="suffix">
+                   <string> °C</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_thresh_note">
+                  <property name="styleSheet">
+                   <string notr="true">color: #495057; font-style: italic;</string>
+                  </property>
+                  <property name="text">
+                   <string>  (Pixels with TI &gt; threshold are zeroed in ASI)</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+
+           <!-- 5. TERRAIN TOPOGRAPHY -->
+           <item>
+            <widget class="QGroupBox" name="groupBox_terrain">
+             <property name="title">
+              <string>Terrain Topography Characteristics</string>
+             </property>
+             <layout class="QVBoxLayout" name="verticalLayout_terrain">
+              <item>
+               <widget class="QRadioButton" name="radioButton_mountain">
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+                <property name="text">
+                 <string>Mountainous / Sloped Terrain (Apply Rotation Model Topographic Correction - Tan et al., 2013)</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QRadioButton" name="radioButton_flat">
+                <property name="text">
+                 <string>Flat / Gentle Terrain (Skip Topographic Correction — Faster Computation)</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+
+           <!-- 6. OUTPUT SETTINGS -->
+           <item>
+            <widget class="QGroupBox" name="groupBox_output">
+             <property name="title">
+              <string>Spatial Resolution and Output Directory</string>
+             </property>
+             <layout class="QFormLayout" name="formLayout_output">
+              <item row="0" column="0">
+               <widget class="QLabel" name="label_res">
+                <property name="text">
+                 <string>Output Resolution (m):</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <layout class="QHBoxLayout" name="horizontalLayout_res">
+                <item>
+                 <widget class="QSpinBox" name="spinBox_resolution">
+                  <property name="minimum">
+                   <number>5</number>
+                  </property>
+                  <property name="maximum">
+                   <number>30</number>
+                  </property>
+                  <property name="singleStep">
+                   <number>5</number>
+                  </property>
+                  <property name="value">
+                   <number>30</number>
+                  </property>
+                  <property name="suffix">
+                   <string> meters</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="label_res_note">
+                  <property name="styleSheet">
+                   <string notr="true">color: #495057; font-style: italic;</string>
+                  </property>
+                  <property name="text">
+                   <string>  (Auto resampling: Bilinear for scales &lt; 30 m)</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="1" column="0">
+               <widget class="QLabel" name="label_outdir">
+                <property name="text">
+                 <string>Output Directory:</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <layout class="QHBoxLayout" name="horizontalLayout_outdir">
+                <item>
+                 <widget class="QLineEdit" name="lineEdit_outdir">
+                  <property name="placeholderText">
+                   <string>Select folder to save output GeoTIFF files...</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="pushButton_browse">
+                  <property name="maximumSize">
+                   <size>
+                    <width>95</width>
+                    <height>16777215</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>Browse...</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item row="2" column="1">
+               <widget class="QCheckBox" name="checkBox_export_sub">
+                <property name="text">
+                 <string>Also export VD (Vegetation Density) and SSI (Scaled Shadow Index) layers</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+
+          </layout>
+         </widget>
+        </widget>
+       </item>
+
+       <!-- PROGRESS BAR & RUN BUTTON (TERSEMAT DI BAWAH) -->
+       <item>
+        <widget class="QProgressBar" name="progressBar">
+         <property name="value">
+          <number>0</number>
+         </property>
+         <property name="textVisible">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_exec">
+         <item>
+          <widget class="QLabel" name="label_status">
+           <property name="styleSheet">
+            <string notr="true">color: #1d3557; font-weight: bold;</string>
+           </property>
+           <property name="text">
+            <string>Status: Ready to process.</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_exec">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_run">
+           <property name="minimumSize">
+            <size>
+             <width>205</width>
+             <height>38</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">font-weight: bold; background-color: #1b4332; color: white; border-radius: 5px; padding: 6px 16px;</string>
+           </property>
+           <property name="text">
+            <string>Run FCD Processing</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
