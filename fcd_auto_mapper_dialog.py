@@ -12,7 +12,7 @@ except ImportError:
     QSvgRenderer = None
 
 POLYGON_GEOM_TYPE = (
-    Qgis.GeometryType.Polygon if hasattr(Qgis, "GeometryType") else QgsWkbTypes.PolygonGeometry
+    Qgis.GeometryType.Polygon if hasattr(Qgis, "GeometryType") else QgsWkbTypes.GeometryType.PolygonGeometry
 )
 
 FORM_CLASS, _ = uic.loadUiType(

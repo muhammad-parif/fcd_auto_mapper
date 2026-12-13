@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import logging
 import math
 import os
 import shutil
@@ -10,6 +11,7 @@ import site
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 import zipfile
 import numpy as np
@@ -51,13 +53,15 @@ def install_earthengine_api():
         return
 
     python_exe = _get_qgis_python_exe()
+    if not python_exe or not os.path.isfile(python_exe):
+        raise RuntimeError("QGIS Python interpreter path could not be verified.")
     cmd = [python_exe, "-m", "pip", "install", "--user", "--upgrade", "earthengine-api"]
 
     kwargs = {}
     if os.name == "nt":
         kwargs["creationflags"] = subprocess.CREATE_NO_WINDOW
 
-    proc = subprocess.run(cmd, capture_output=True, text=True, **kwargs)
+    proc = subprocess.run(cmd, capture_output=True, text=True, shell=False, **kwargs)  # nosec B603
     if proc.returncode != 0:
         raise RuntimeError(f"Failed to auto-install earthengine-api:\n{proc.stderr}")
 
@@ -412,7 +416,15 @@ def _compute_fcd_numpy(
 # ENGINE 1: MICROSOFT PLANETARY COMPUTER CLOUD (TANPA LOGIN / TANPA AKUN)
 # ==============================================================================
 
+def _validate_http_url(url: str) -> None:
+    """Memastikan skema URL hanya http/https sebelum membuka koneksi jaringan."""
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in ("https", "http") or not parsed.netloc:
+        raise ValueError(f"Unsupported or unsafe URL scheme: {parsed.scheme!r}")
+
+
 def _http_json(url: str, payload: dict = None) -> dict:
+    _validate_http_url(url)
     headers = {"User-Agent": "QGIS-FCD-Auto-Mapper/0.0.1", "Accept": "application/json"}
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
@@ -420,7 +432,7 @@ def _http_json(url: str, payload: dict = None) -> dict:
         req = urllib.request.Request(url, data=data, headers=headers, method="POST")
     else:
         req = urllib.request.Request(url, headers=headers, method="GET")
-    with urllib.request.urlopen(req, timeout=45) as resp:
+    with urllib.request.urlopen(req, timeout=45) as resp:  # nosec B310
         return json.loads(resp.read().decode("utf-8"))
 
 
@@ -525,8 +537,8 @@ def process_fcd_planetary_computer(
         finally:
             try:
                 gdal.Unlink(vrt_path)
-            except Exception:
-                pass
+            except Exception as unlink_err:
+                logging.getLogger(__name__).debug("Temporary VRT cleanup skipped: %s", unlink_err)
 
     stack_b2, stack_b3, stack_b4, stack_b5, stack_b6, stack_ti = [], [], [], [], [], []
     asset_map = {
@@ -1071,8 +1083,11 @@ def export_ee_image_to_geotiff(
                 "format": "GEO_TIFF",
             }
         )
+        _validate_http_url(url)
         tmp_dl = out_tif_path + ".download"
-        urllib.request.urlretrieve(url, tmp_dl)
+        dl_req = urllib.request.Request(url, headers={"User-Agent": "QGIS-FCD-Auto-Mapper/0.0.1"})
+        with urllib.request.urlopen(dl_req, timeout=300) as resp, open(tmp_dl, "wb") as out_f:  # nosec B310
+            shutil.copyfileobj(resp, out_f)
 
         if zipfile.is_zipfile(tmp_dl):
             with zipfile.ZipFile(tmp_dl, "r") as zf:
