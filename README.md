@@ -140,5 +140,5 @@ The primary `FCD` layer is automatically rendered with a 5-class pseudo-color ra
 ## Author & License
 
 * **Author:** Muhammad Parif (`payip28muhammad@apps.ipb.ac.id`)
-* **Repository:** [https://github.com/muhammad-parif/FCD-Auto-Mapper](https://github.com/muhammad-parif/FCD-Auto-Mapper)
+* **Repository:** [https://github.com/muhammad-parif/fcd_auto_mapper](https://github.com/muhammad-parif/fcd_auto_mapper)
 * **License:** GNU General Public License v2.0 ([GPL-2.0](LICENSE))
