@@ -10,9 +10,9 @@ email=payip28muhammad@apps.ipb.ac.id
 
 about=Estimates Forest Canopy Density (0-100%) using AVI, BSI, SI/ASI, and Thermal Index (TI) via Principal Component Analysis (PCA). Supports three processing engines: Google Earth Engine, Microsoft Planetary Computer (no account required), and Local Offline Rasters, plus interactive AOI selection from layers, map canvas extent, or on-canvas polygon drawing.
 
-tracker=https://github.com/muhammad-parif/FCD-Auto-Mapper/issues
-repository=https://github.com/muhammad-parif/FCD-Auto-Mapper
-homepage=https://github.com/muhammad-parif/FCD-Auto-Mapper
+tracker=https://github.com/muhammad-parif/fcd_auto_mapper/issues
+repository=https://github.com/muhammad-parif/fcd_auto_mapper.git
+homepage=https://github.com/muhammad-parif/fcd_auto_mapper
 hasProcessingProvider=no
 tags=forest,canopy density,fcd,remote sensing,landsat,google earth engine,planetary computer,ecology,forestry
 category=Raster
